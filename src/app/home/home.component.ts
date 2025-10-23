@@ -12,7 +12,7 @@ export class HomeComponent {
   readonly baseUrl = 'https://angular.dev/assets/images/tutorials/common';
   housingLocation: HousingLocationInfo = {
     id: 9999,
-    name: 'Test Home',
+    name: 'Best Home',
     city: 'Test city',
     state: 'ST',
     photo: `${this.baseUrl}/example-house.jpg`,

@@ -1,3 +1,10 @@
-<p>
-  {{ info().name }}
-</p>
+<section class="listing">
+  <img
+    class="listing-photo"
+    [src]="info().photo"
+    alt="Exterior photo of {{ info().name }}"
+    crossorigin
+  />
+  <h2 class="listing-heading">{{ info().name }}</h2>
+  <p class="listing-location">{{ info().city }}, {{ info().state }}</p>
+</section>
