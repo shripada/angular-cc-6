@@ -4,7 +4,7 @@ import { HousingLocationComponent } from './housing-location/housing-location.co
 
 @Component({
   selector: 'app-root',
-  imports: [HomeComponent, HousingLocationComponent],
+  imports: [HomeComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
