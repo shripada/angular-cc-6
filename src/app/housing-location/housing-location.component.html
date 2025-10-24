@@ -1,4 +1,7 @@
 <section class="listing">
+  @if(info().isPremium){
+  <p class="premium-overlay">Premium</p>
+  }
   <img
     class="listing-photo"
     [src]="info().photo"
@@ -7,4 +10,10 @@
   />
   <h2 class="listing-heading">{{ info().name }}</h2>
   <p class="listing-location">{{ info().city }}, {{ info().state }}</p>
+  <label for="locationCheckbox">Select</label>
+  <input
+    name="locationCheckbox"
+    type="checkbox"
+    (change)="onCheckboxChanged($event)"
+  />
 </section>

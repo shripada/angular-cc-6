@@ -1,4 +1,5 @@
 .listing {
+  position: relative;
   background: var(--accent-color);
   border-radius: 30px;
   padding-bottom: 30px;
@@ -8,7 +9,7 @@
   padding: 10px 20px 0 20px;
 }
 .listing-photo {
-  height: auto;
+  height: 250px;
   width: 100%;
   object-fit: cover;
   border-radius: 30px 30px 0 0;
@@ -27,4 +28,14 @@ section.listing a {
 section.listing a::after {
   content: "\203A";
   margin-left: 5px;
+}
+
+.premium-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: cornflowerblue;
+  color: wheat;
+  padding: 4px 8px;
+  border-radius: 15px;
 }

@@ -5,6 +5,22 @@
   </form>
 
   <section class="results">
-    <app-housing-location [info]="housingLocation"></app-housing-location>
+    <!-- @if(housingLocations.length > 0){ @for(housingInfo of housingLocations;
+    track housingInfo.id){
+    <app-housing-location [info]="housingInfo"></app-housing-location>
+    } } @else{
+    <div>Ooops, no items to display!</div>
+    } -->
+    @for(housingInfo of housingLocations; track housingInfo.id){
+    <app-housing-location
+      [info]="housingInfo"
+      (onSelected)="onSelected($event)"
+    ></app-housing-location>
+    } @empty{
+    <div>Ooops, no items to display!</div>
+    }
   </section>
+  <button class="make-premium" (click)="onPremiumButtonClicked()">
+    Make Premium
+  </button>
 </section>
