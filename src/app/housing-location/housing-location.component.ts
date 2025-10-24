@@ -20,6 +20,9 @@ export class HousingLocationComponent {
     housingInfo: HousingLocationInfo;
     selected: boolean;
   }>();
+
+  isChecked: boolean = false;
+
   // @Output() onSelected = new EventEmitter<{
   //   housingInfo: HousingLocationInfo;
   //   selected: boolean;
@@ -30,6 +33,8 @@ export class HousingLocationComponent {
     console.log('Checkbox got selected/unselcted');
     const isChecked = (event.target as HTMLInputElement).checked;
     console.log('Checkbox checked state:', isChecked);
+
+    this.isChecked = isChecked;
 
     this.onSelected.emit({ housingInfo: this.info(), selected: isChecked });
   }

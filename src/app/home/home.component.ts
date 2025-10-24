@@ -148,7 +148,7 @@ export class HomeComponent {
     this.housingLocations = this.housingLocations.map((hl) => {
       // check if this location is selected
       if (this.selectedLocations.find((sl) => sl.id === hl.id)) {
-        return { ...hl, isPremium: true };
+        return { ...hl, isPremium: !hl.isPremium };
       }
       return hl;
     });
