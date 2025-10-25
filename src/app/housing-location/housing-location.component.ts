@@ -1,20 +1,24 @@
 import {
   Component,
   EventEmitter,
+  inject,
   Input,
   input,
   Output,
   output,
 } from '@angular/core';
 import { HousingLocationInfo } from '../types/housing-location';
+import { HousingLocationService } from '../services/housing-location.service';
 
 @Component({
   selector: 'app-housing-location',
   imports: [],
   templateUrl: './housing-location.component.html',
   styleUrl: './housing-location.component.css',
+  // providers: [HousingLocationService],
 })
 export class HousingLocationComponent {
+  service: HousingLocationService = inject(HousingLocationService);
   info = input.required<HousingLocationInfo>();
   onSelected = output<{
     housingInfo: HousingLocationInfo;
