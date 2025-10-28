@@ -6,8 +6,13 @@
       alt="logo"
       aria-hidden="true"
     />
+    <nav>
+      <a routerLink="home">Home</a>
+      <a routerLink="about">About</a>
+    </nav>
+    <div class="seperator"></div>
   </header>
   <section class="content">
-    <app-home></app-home>
+    <router-outlet></router-outlet>
   </section>
 </main>

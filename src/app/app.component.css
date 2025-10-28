@@ -1,3 +1,14 @@
 h1 {
   color: red;
 }
+
+.seperator {
+  height: 1px;
+  background-color: bisque;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  /* justify-content: center; */
+}
