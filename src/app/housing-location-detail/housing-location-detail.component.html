@@ -1,1 +1,3 @@
-<p>housing-location-detail works!</p>
+<p>{{ locationInfo()?.city ?? "no city found" }}</p>
+<button (click)="goPrevious()">previous</button>
+<button (click)="goNext()">next</button>

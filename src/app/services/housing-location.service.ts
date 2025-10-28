@@ -54,7 +54,7 @@ export class HousingLocationService {
         {
           id: 3,
           name: 'Homesteady Housing',
-          city: 'Chicago',
+          city: 'Dallas',
           state: 'IL',
           photo: `${this.baseUrl}/ian-macdonald-W8z6aiwfi1E-unsplash.jpg`,
           availableUnits: 1,
@@ -87,7 +87,7 @@ export class HousingLocationService {
         {
           id: 6,
           name: 'Seriously Safe Towns',
-          city: 'Oakland',
+          city: 'Bengaluru',
           state: 'CA',
           photo: `${this.baseUrl}/phil-hearing-IYfp2Ixe9nM-unsplash.jpg`,
           availableUnits: 5,
@@ -98,7 +98,7 @@ export class HousingLocationService {
         {
           id: 7,
           name: 'Hopeful Housing Solutions',
-          city: 'Oakland',
+          city: 'Mangalore',
           state: 'CA',
           photo: `${this.baseUrl}/r-architecture-GGupkreKwxA-unsplash.jpg`,
           availableUnits: 2,
@@ -109,7 +109,7 @@ export class HousingLocationService {
         {
           id: 8,
           name: 'Seriously Safe Towns',
-          city: 'Oakland',
+          city: 'Udupi',
           state: 'CA',
           photo: `${this.baseUrl}/saru-robert-9rP3mxf8qWI-unsplash.jpg`,
           availableUnits: 10,
@@ -158,5 +158,47 @@ export class HousingLocationService {
         return l;
       })
     );
+  }
+
+  locationWithId(id: string): HousingLocationInfoVM | undefined {
+    return this._housingLocations().find(
+      (location) => location.id === Number(id)
+    );
+  }
+
+  idOfPreviousLocation(id: string) {
+    const indexOfCurrent = this._housingLocations().findIndex(
+      (location) => location.id === Number(id)
+    );
+
+    if (indexOfCurrent === -1) {
+      return indexOfCurrent;
+    }
+
+    // get the previous index and if it is zero, wrap to the last index
+    let prevIndex = indexOfCurrent - 1;
+    if (prevIndex === -1) {
+      prevIndex = this._housingLocations().length - 1;
+    }
+
+    return String(prevIndex);
+  }
+
+  idOfNextLocation(id: string) {
+    const indexOfCurrent = this._housingLocations().findIndex(
+      (location) => location.id === Number(id)
+    );
+
+    if (indexOfCurrent === -1) {
+      return indexOfCurrent;
+    }
+
+    // get the previous index and if it is zero, wrap to the last index
+    let nextIndex = indexOfCurrent + 1;
+    if (nextIndex === this._housingLocations().length) {
+      nextIndex = 0;
+    }
+
+    return String(nextIndex);
   }
 }
