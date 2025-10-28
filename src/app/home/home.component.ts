@@ -5,6 +5,7 @@ import {
   HousingLocationInfoVM,
   HousingLocationService,
 } from '../services/housing-location.service';
+import { DropShadowComponent } from '../drop-shadow/drop-shadow.component';
 
 // const baseUrl = 'https://angular.dev/assets/images/tutorials/common';
 // const allHousingLocations: HousingLocationInfo[] = [
@@ -122,7 +123,7 @@ import {
 
 @Component({
   selector: 'app-home',
-  imports: [HousingLocationComponent],
+  imports: [HousingLocationComponent, DropShadowComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
   providers: [HousingLocationService],

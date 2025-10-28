@@ -13,10 +13,12 @@
     <div>Ooops, no items to display!</div>
     } -->
     @for(housingInfo of housingLocations(); track housingInfo.id){
-    <app-housing-location
-      [info]="housingInfo"
-      (onSelected)="onSelected($event)"
-    ></app-housing-location>
+    <app-drop-shadow>
+      <app-housing-location
+        [info]="housingInfo"
+        (onSelected)="onSelected($event)"
+      ></app-housing-location>
+    </app-drop-shadow>
     } @empty{
     <div>Ooops, no items to display!</div>
     }
