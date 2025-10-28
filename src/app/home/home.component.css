@@ -41,3 +41,10 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+.content {
+  padding: 1.5rem;
+  background-color: cadetblue;
+  color: white;
+  text-align: right;
+}

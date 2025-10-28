@@ -8,7 +8,10 @@ import {
   output,
 } from '@angular/core';
 import { HousingLocationInfo } from '../types/housing-location';
-import { HousingLocationService } from '../services/housing-location.service';
+import {
+  HousingLocationInfoVM,
+  HousingLocationService,
+} from '../services/housing-location.service';
 
 @Component({
   selector: 'app-housing-location',
@@ -19,9 +22,9 @@ import { HousingLocationService } from '../services/housing-location.service';
 })
 export class HousingLocationComponent {
   service: HousingLocationService = inject(HousingLocationService);
-  info = input.required<HousingLocationInfo>();
+  info = input.required<HousingLocationInfoVM>();
   onSelected = output<{
-    housingInfo: HousingLocationInfo;
+    housingInfo: HousingLocationInfoVM;
     selected: boolean;
   }>();
 

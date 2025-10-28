@@ -1,7 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Signal } from '@angular/core';
 import { HousingLocationComponent } from '../housing-location/housing-location.component';
 import { HousingLocationInfo } from '../types/housing-location';
-import { HousingLocationService } from '../services/housing-location.service';
+import {
+  HousingLocationInfoVM,
+  HousingLocationService,
+} from '../services/housing-location.service';
 
 // const baseUrl = 'https://angular.dev/assets/images/tutorials/common';
 // const allHousingLocations: HousingLocationInfo[] = [
@@ -125,37 +128,26 @@ import { HousingLocationService } from '../services/housing-location.service';
   providers: [HousingLocationService],
 })
 export class HomeComponent {
-  selectedLocations: HousingLocationInfo[] = [];
   private housingService: HousingLocationService = inject(
     HousingLocationService
   );
-  housingLocations: HousingLocationInfo[] = this.housingService.allLocations;
+  selectedLocations: Signal<HousingLocationInfoVM[]> =
+    this.housingService.selectedLocations;
+
+  housingLocations: Signal<HousingLocationInfoVM[]> =
+    this.housingService.housingLocations;
 
   onSelected({
     housingInfo,
     selected,
   }: {
-    housingInfo: HousingLocationInfo;
+    housingInfo: HousingLocationInfoVM;
     selected: boolean;
   }) {
-    console.log(housingInfo.name, selected);
-    if (selected) {
-      // add to selected locations if it is not there yet.
-      this.selectedLocations.push(housingInfo);
-    } else {
-      this.selectedLocations = this.selectedLocations.filter(
-        (location) => location !== housingInfo
-      );
-    }
+    this.housingService.selectHousingInfo(housingInfo, selected);
   }
 
   onPremiumButtonClicked() {
-    this.housingLocations = this.housingLocations.map((hl) => {
-      // check if this location is selected
-      if (this.selectedLocations.find((sl) => sl.id === hl.id)) {
-        return { ...hl, isPremium: !hl.isPremium };
-      }
-      return hl;
-    });
+    this.housingService.togglePremiumOfSelectedLocations();
   }
 }
