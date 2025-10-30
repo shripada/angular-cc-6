@@ -13,15 +13,18 @@ export const routes: Routes = [
   {
     path: 'home',
     component: HomeComponent,
+    children: [
+      {
+        path: 'add',
+        component: AddHomeLocationComponent,
+      },
+    ],
   },
   {
     path: 'about',
     component: AboutComponent,
   },
-  {
-    path: 'home/add',
-    component: AddHomeLocationComponent,
-  },
+
   {
     path: 'home/:id',
     component: HousingLocationDetailComponent,

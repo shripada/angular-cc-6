@@ -37,10 +37,10 @@ export class AppComponent {
       .subscribe((event: NavigationEnd) => {
         // Check the URL and set showHeader accordingly
         if (event.urlAfterRedirects === '/home/add') {
-          this.showHeader.set(false);
+          //this.showHeader.set(false);
           console.log('Hide nav');
         } else {
-          this.showHeader.set(true);
+          //this.showHeader.set(true);
           console.log('Show nav');
         }
       });
