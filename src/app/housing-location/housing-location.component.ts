@@ -12,6 +12,7 @@ import {
   HousingLocationInfoVM,
   HousingLocationService,
 } from '../services/housing-location.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-housing-location',
@@ -21,6 +22,7 @@ import {
   // providers: [HousingLocationService],
 })
 export class HousingLocationComponent {
+  router = inject(Router);
   service: HousingLocationService = inject(HousingLocationService);
   info = input.required<HousingLocationInfoVM>();
   onSelected = output<{
@@ -37,6 +39,7 @@ export class HousingLocationComponent {
   // @Input({ required: true }) info!: HousingLocationInfo;
 
   onCheckboxChanged(event: Event) {
+    event.stopPropagation();
     console.log('Checkbox got selected/unselcted');
     const isChecked = (event.target as HTMLInputElement).checked;
     console.log('Checkbox checked state:', isChecked);
@@ -44,5 +47,9 @@ export class HousingLocationComponent {
     this.isChecked = isChecked;
 
     this.onSelected.emit({ housingInfo: this.info(), selected: isChecked });
+  }
+
+  onCardClicked() {
+    this.router.navigate(['home', this.info().id]);
   }
 }

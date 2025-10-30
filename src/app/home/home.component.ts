@@ -1,4 +1,10 @@
-import { Component, inject, Signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  signal,
+  Signal,
+  WritableSignal,
+} from '@angular/core';
 import { HousingLocationComponent } from '../housing-location/housing-location.component';
 import { HousingLocationInfo } from '../types/housing-location';
 import {
@@ -6,6 +12,8 @@ import {
   HousingLocationService,
 } from '../services/housing-location.service';
 import { DropShadowComponent } from '../drop-shadow/drop-shadow.component';
+import { FormsModule } from '@angular/forms';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 // const baseUrl = 'https://angular.dev/assets/images/tutorials/common';
 // const allHousingLocations: HousingLocationInfo[] = [
@@ -123,7 +131,13 @@ import { DropShadowComponent } from '../drop-shadow/drop-shadow.component';
 
 @Component({
   selector: 'app-home',
-  imports: [HousingLocationComponent, DropShadowComponent],
+  imports: [
+    HousingLocationComponent,
+    DropShadowComponent,
+    FormsModule,
+    RouterLink,
+    RouterOutlet,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
   providers: [HousingLocationService],
@@ -138,6 +152,8 @@ export class HomeComponent {
   housingLocations: Signal<HousingLocationInfoVM[]> =
     this.housingService.housingLocations;
 
+  searchText: string = '';
+
   onSelected({
     housingInfo,
     selected,
@@ -150,5 +166,9 @@ export class HomeComponent {
 
   onPremiumButtonClicked() {
     this.housingService.togglePremiumOfSelectedLocations();
+  }
+
+  onSearch() {
+    console.log(this.searchText);
   }
 }

@@ -48,3 +48,17 @@ button {
   color: white;
   text-align: right;
 }
+
+.home-controls {
+  display: flex;
+  gap: 24px;
+  padding-right: 24px;
+}
+
+form {
+  flex: 2;
+}
+
+.add-button {
+  min-width: 48px;
+}

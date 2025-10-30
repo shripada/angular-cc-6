@@ -12,3 +12,9 @@ nav {
   gap: 24px;
   /* justify-content: center; */
 }
+
+.hide-header-offscreen {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+}

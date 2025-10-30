@@ -7,6 +7,7 @@
     [src]="info().photo"
     alt="Exterior photo of {{ info().name }}"
     crossorigin
+    (click)="onCardClicked()"
   />
   <h2 class="listing-heading">{{ info().name }}</h2>
   <p class="listing-location">{{ info().city }}, {{ info().state }}</p>

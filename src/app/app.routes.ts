@@ -3,6 +3,7 @@ import { AppComponent } from './app.component';
 import { AboutComponent } from './about/about.component';
 import { HomeComponent } from './home/home.component';
 import { HousingLocationDetailComponent } from './housing-location-detail/housing-location-detail.component';
+import { AddHomeLocationComponent } from './add-home-location/add-home-location.component';
 
 export const routes: Routes = [
   {
@@ -16,6 +17,10 @@ export const routes: Routes = [
   {
     path: 'about',
     component: AboutComponent,
+  },
+  {
+    path: 'home/add',
+    component: AddHomeLocationComponent,
   },
   {
     path: 'home/:id',
