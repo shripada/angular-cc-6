@@ -1,10 +1,41 @@
 <section class="sidebar-panel is-open">
-  <form>
+  <form [formGroup]="locationForm" (ngSubmit)="onSubmit()">
     <label for="name">Name: </label>
-    <input id="name" type="text" [formControl]="name" />
+    <input id="name" type="text" formControlName="name" />
+    <div class="error">
+      {{
+        locationForm.get("name")?.touched && locationForm.get("name")?.invalid
+          ? "Please supply proper value for name that is atleast 6 char long"
+          : ""
+      }}
+    </div>
+    <label for="city">City:</label>
+    <select formControlName="city">
+      <option value="" disabled>Select a city</option>
+      @for(option of cities(); track option.value){
+      <option [value]="option.value">{{ option.display }}</option>
+      }
+    </select>
+    <div class="error">
+      {{
+        locationForm.get("city")?.touched &&
+        locationForm.get("city")?.hasError("required")
+          ? "City is mandatory"
+          : ""
+      }}
+    </div>
+    <label for="state">State: </label>
+    <input id="state" type="text" formControlName="state" />
+    <div class="error">
+      {{
+        locationForm.get("state")?.touched &&
+        locationForm.get("state")?.hasError("required")
+          ? "State is mandatory"
+          : ""
+      }}
+    </div>
+
+    <button type="submit" [disabled]="!locationForm.valid">Submit</button>
   </form>
-
-  <p>Value: {{ name.value }}</p>
-
-  <button (click)="onUpdate()">Update</button>
+  <button class="close" (click)="onClose()">X</button>
 </section>

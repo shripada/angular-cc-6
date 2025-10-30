@@ -201,4 +201,13 @@ export class HousingLocationService {
 
     return String(nextIndex);
   }
+
+  createNewLocation(locationInfo: HousingLocationInfo) {
+    const newLocation: HousingLocationInfoVM = {
+      ...locationInfo,
+      id: this.housingLocations().length,
+      selected: false,
+    };
+    this._housingLocations.update((locations) => [...locations, newLocation]);
+  }
 }

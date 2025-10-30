@@ -140,7 +140,6 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
-  providers: [HousingLocationService],
 })
 export class HomeComponent {
   private housingService: HousingLocationService = inject(

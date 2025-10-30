@@ -15,3 +15,24 @@
 .sidebar-panel.is-open {
   transform: translateX(0); /* Slide into view */
 }
+
+form {
+  padding: 10px;
+  padding-top: 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  margin-top: 24px;
+}
+
+.error {
+  color: red;
+}
+
+.close {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+}
