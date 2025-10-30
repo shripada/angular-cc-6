@@ -1,15 +1,16 @@
-import { Component, signal, WritableSignal } from '@angular/core';
+import { Component, inject, signal, WritableSignal } from '@angular/core';
+import { ReactiveFormsModule, FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-add-home-location',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './add-home-location.component.html',
   styleUrl: './add-home-location.component.css',
 })
 export class AddHomeLocationComponent {
-  readonly isOpen: WritableSignal<boolean> = signal(true);
+  name = new FormControl('');
 
-  onClose() {
-    this.isOpen.set(false);
+  onUpdate() {
+    this.name.setValue('John');
   }
 }
