@@ -1,7 +1,7 @@
 <section class="sidebar-panel is-open">
   <form [formGroup]="locationForm" (ngSubmit)="onSubmit()">
     <label for="name">Name: </label>
-    <input id="name" type="text" formControlName="name" />
+    <input id="name" type="text" formControlName="name" appHighlight />
     <div class="error">
       {{
         locationForm.get("name")?.touched && locationForm.get("name")?.invalid
@@ -10,7 +10,7 @@
       }}
     </div>
     <label for="city">City:</label>
-    <select formControlName="city">
+    <select formControlName="city" appHighlight>
       <option value="" disabled>Select a city</option>
       @for(option of cities(); track option.value){
       <option [value]="option.value">{{ option.display }}</option>

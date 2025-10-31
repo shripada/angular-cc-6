@@ -14,10 +14,11 @@ import {
 import { NavigationStart, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { HousingLocationService } from '../services/housing-location.service';
+import { HighlightDirective } from '../directives/highlight.directive';
 
 @Component({
   selector: 'app-add-home-location',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, HighlightDirective],
   templateUrl: './add-home-location.component.html',
   styleUrl: './add-home-location.component.css',
 })
